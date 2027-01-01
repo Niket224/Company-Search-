@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 205" fill="none" stroke="#62aba6" stroke-width="1.2">
+<defs>
+<pattern id="windows" width="10" height="12" patternUnits="userSpaceOnUse"><path d="M3 2v6m4-6v6" opacity=".68"/></pattern>
+<pattern id="floor" width="10" height="8" patternUnits="userSpaceOnUse"><path d="M0 2h10" /></pattern>
+<g id="tower" fill="#d7f0ed"><path d="M0 200V38l37-18 26 15v165Z"/><path fill="url(#windows)" d="M0 200V38l37-18v180Z"/><path d="M43 35v155m7-151v151m7-147v147"/></g>
+</defs>
+<circle cx="320" cy="108" r="86" fill="#fff" opacity=".42" stroke="none"/>
+<g opacity=".48"><use href="#tower" transform="translate(93 69) scale(.73)"/><use href="#tower" transform="translate(320 34) scale(.84)"/><use href="#tower" transform="translate(384 57) scale(.7)"/>
+<path d="M10 170h34v-25h23v-24h19v49h72V81h22v-9h16v98h220v-57h23v57h32"/></g>
+<g opacity=".85">
+<use href="#tower" x="205"/>
+<use href="#tower" transform="translate(283 59) scale(.8)"/>
+<path fill="#e2f6f2" d="M115 198V111h25V94h46v104Zm198 0v-80h44v80Z"/>
+<path fill="url(#floor)" d="M140 188V94h46v94Zm173 0v-70h31v70Z"/>
+<path d="M122 120v67m6-67v67m92-157V18h9v8m-5-8V6"/>
+<path fill="#def3ef" d="M63 200v-56h47v56zm102 0v-68h55v68zm97 0v-51h34v51zm106 0v-66h38v66z"/>
+<path fill="url(#windows)" d="M63 200v-56h47v56zm102 0v-68h55v68zm97 0v-51h34v51zm106 0v-66h38v66z"/>
+<path d="M89 61q6-2 10 4 2-7 10-8m29-9q6-2 10 4 2-7 10-8m212-8q5-1 8 4 2-6 8-7"/>
+</g></svg>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Company search | FileSure</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="data.js"></script>
+    <script defer src="search.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="lens" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 6 6" />
+      </symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10Q20 16 12 22Q4 16 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </symbol>
+      <symbol id="activity" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg viewBox="0 0 36 38" aria-hidden="true">
+            <path fill="#112f48" d="M2 2h32l-7 8H11v8l-9 9Z" />
+            <path fill="#059882" d="M2 32 20 14h11L9 36H2z" /></svg
+          >FileSure
+        </div>
+        <a href="companies.csv" download
+          ><svg viewBox="0 0 24 24">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg
+          >Download CSV</a
+        >
+      </div>
+    </header>
+    <main>
+      <section>
+        <div class="wrap hero">
+          <h1>Company search</h1>
+          <p>
+            Find Indian companies and LLPs by current name, former name or
+            company number.
+          </p>
+          <form role="search">
+            <div class="field">
+              <svg><use href="#lens" /></svg
+              ><input
+                id="query"
+                type="search"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Company name, old name, CIN or LLPIN"
+                placeholder="Name, old name, CIN or LLPIN"
+              /><button
+                id="clear"
+                type="button"
+                aria-label="Clear search"
+                hidden
+              >
+                ×
+              </button>
+            </div>
+            <label
+              ><svg><use href="#pin" /></svg
+              ><select aria-label="State" id="state">
+                <option value="">All states</option></select
+              ><svg><use href="#arrow" /></svg
+            ></label>
+            <label
+              ><svg><use href="#activity" /></svg
+              ><select aria-label="Status" id="status">
+                <option value="">All statuses</option></select
+              ><svg><use href="#arrow" /></svg
+            ></label>
+          </form>
+        </div>
+      </section>
+      <div class="wrap content">
+        <div class="summary">
+          <h2 id="count" aria-live="polite"></h2>
+          <button id="reset" hidden>Clear all</button>
+        </div>
+        <div class="panel">
+          <div class="grid head">
+            <span>Company name</span><span>Company number</span
+            ><span>State</span><span>Status</span>
+          </div>
+          <div id="rows"></div>
+          <div id="empty" hidden>
+            <svg><use href="#lens" /></svg>
+            <h2>No companies found</h2>
+            <p id="hint"></p>
+            <button id="restart">Show all companies</button>
+          </div>
+          <nav aria-label="Results pages">
+            <span id="range"></span><button id="prev">Previous</button
+            ><button id="next">Next</button>
+          </nav>
+        </div>
+      </div>
+    </main>
+    <dialog aria-labelledby="title">
+      <button id="close" aria-label="Close details">×</button>
+      <h2 id="title"></h2>
+      <dl></dl>
+      <button id="copy">Copy company number</button>
+    </dialog>
+  </body>
+</html>
